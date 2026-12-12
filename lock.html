@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-BPysFmqFVH8R42Y4jbY3qKmRr85sau9oKJBp0SUL1Z8='; style-src 'sha256-u2zmR5nEaY58g3Cdx6EV9kZ7MzDbLhBGOgC+UOSmGes='; connect-src 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><title>PA Lab · 生成加密版</title><style>:root{color-scheme:dark;--mint:#67e3c1;--dim:#aac0d4;--border:#304359;--surface:#121e2e;--ink:#eef6ff;--dark:#0b1422}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);background:#09121f}
+main{position:relative;isolation:isolate;padding:30px 18px;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 9%,#13313255,transparent 68%)}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#4053691d 1px,transparent 1px),linear-gradient(#4053691d 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent)}
+.card{width:min(100%,446px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:clamp(21px,4vw,34px);box-shadow:0 24px 72px #0003}
+header, .brand, .line,.prompt{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}.brand{font-size:21px;font-weight:700;letter-spacing:-.5px}.brand svg{width:34px;height:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-size:13px;background:#153738;padding:4px 10px;border-radius:99px}.badge svg{width:16px;height:16px}
+h1{margin:25px 0 6px;font-size:25px;line-height:1.35;letter-spacing:.3px}p{color:var(--dim);margin:6px 0 14px}small,footer{display:block;font-size:13px;color:var(--dim)}footer{margin-top:22px;padding-top:16px;border-top:1px solid #27384e}
+button,input,.btn{font:inherit;border:1px solid var(--border);border-radius:11px;color:inherit}
+button,.btn{min-height:46px;padding:10px 14px;cursor:pointer;text-decoration:none;touch-action:manipulation;background:#1a2a3d}a{color:#92c7ff;text-underline-offset:3px}
+label{display:block;font-weight:550;margin:15px 0 6px}input{width:100%;background:#0b1524;display:block;padding:13px;font-size:17px;min-width:0;line-height:1.4}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.prompt{position:relative;gap:0}.prompt input{padding-right:65px}.show{position:absolute;right:5px;top:2px;background:none;border:none;font-size:14px;color:#a8ceef}
+button:active,.btn:active{transform:translateY(1px)}button:disabled,input:disabled{opacity:.58;cursor:default}.primary{display:block;width:100%;background:var(--mint);color:#062b29;font-weight:700;border-color:transparent;margin-top:17px;text-align:center;min-height:50px;font-size:16px}
+#status{color:#88ecd3;font-size:14px;min-height:1.55em;margin:10px 0 0}#status.error,.warning{color:#ffbf99}
+[hidden]{display:none!important}iframe{position:fixed;z-index:1;inset:0;border:0;width:100%;height:100%;background:var(--dark)}body.cover iframe{visibility:hidden}
+@media(max-width:440px){main{padding:14px}.card{padding:20px}.brand{font-size:19px}h1{font-size:23px}}
+.card{width:min(100%,530px)}.source{border-radius:12px;padding:13px 15px;margin:16px 0 8px;background:#0b1725;border:1px solid #263c53}.source strong{display:block;font-size:15px}.ok{color:#83eccf}.fileBtn{position:relative;display:flex;align-items:center;justify-content:center;border:1px dashed #4e7597;border-radius:9px;cursor:pointer;min-height:47px;margin:9px 0;color:#a1cfff}
+.fileBtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fileBtn:focus-within{outline:2px solid var(--mint)}
+small{margin-top:6px}ol{padding-left:1.5em;color:var(--dim)}li{padding:2px 0 5px}li::marker{color:var(--mint)}#again{width:100%}#status:empty{display:none}
+</style></head><body><main>
+<section class="card">
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#61e6c0"/><path d="M10 14v14m8-21v19m8-18v13" stroke="#0b2930" stroke-width="2"/><path d="M10 17v8m8-14v10m8-10v6" stroke="#0b2930" stroke-width="5"/></svg>PA Lab</div><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>本机加密</span></header>
+
+<h1>给练习台设置访问密码</h1>
+<p>这一步只生成文件。上传加密后的 <b>index.html</b> 覆盖原站后，密码才会生效。</p>
+<div class="source">
+<strong id="source" role="status">正在确认 V6.0 原文件…</strong>
+<label class="fileBtn" for="file" id="choose">选择 V6.0 原文件<input id="file" type="file" accept=".html,.htm,text/html"></label>
+<small id="sourceNote">工具会核对原版文件的 SHA-256 校验值。</small>
+</div>
+<section id="inputs" hidden>
+<label for="pw">设置专用密码</label>
+<div class="prompt"><input id="pw" type="password" autocomplete="new-password" maxlength="256" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="至少 16 个字符" enterkeyhint="next"><button id="show" class="show" aria-pressed="false" aria-label="显示或隐藏密码">显示</button></div>
+<small>建议用密码管理器生成并保存随机长密码。不要复用 GitHub、邮箱或券商密码。</small>
+<label for="check">再次输入密码</label>
+<input id="check" type="password" autocomplete="new-password" maxlength="256" autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="done">
+<button id="build" class="primary">在本机生成加密网页</button>
+</section>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="result" hidden>
+<a id="download" class="btn primary" download="index.html">下载加密版 index.html</a>
+<ol><li>把文件存入 iPad「文件」。如果文件名带数字，改回 <b>index.html</b>。</li><li>进入 <a href="https://github.com/467813101/price-action-lab/upload/main" target="_blank" rel="noopener noreferrer">原仓库上传页 ↗</a>，只上传刚生成的文件，点「Commit changes」。</li><li>发布完成后，用新标签打开 <a href="https://467813101.github.io/price-action-lab/?private=1" target="_blank" rel="noopener noreferrer">原网站 ↗</a>，确认首先出现解锁页。之后可移除仓库里的 lock.html。</li></ol>
+<button id="again">重新生成</button>
+</section>
+<footer>密码只在这台设备上使用，没有找回入口。保留一份原版网页和交易日志备份。网页加密不影响已经公开的版本，也不加密浏览器中已有的记录。</footer>
+</section>
+</main>
+<script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const purpose=enc.encode('PA Lab | Private edition | 1');
+const from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const usable=()=>window.isSecureContext&&!!window.crypto?.subtle;
+function notify(text,warning=false){$('status').textContent=text;$('status').classList.toggle('error',warning)}
+async function makeKey(pwd,salt){
+ const secret=enc.encode(pwd);
+ try{
+  const material=await crypto.subtle.importKey('raw',secret,{name:'PBKDF2'},false,['deriveKey']);
+  return await crypto.subtle.deriveKey({name:'PBKDF2',iterations:600000,salt,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ }finally{secret.fill(0)}
+}
+const params=iv=>({name:'AES-GCM',iv,additionalData:purpose,tagLength:128});
+async function decryptPayload(pack,pwd){
+ const bytes=from64(pack);
+ if(bytes.length<45)throw Error('Invalid file');
+ const key=await makeKey(pwd,bytes.slice(0,16));
+ return new Uint8Array(await crypto.subtle.decrypt(params(bytes.slice(16,28)),key,bytes.slice(28)))
+}
+function showToggle(){
+ const mask=$('pw').type==='text';
+ $('pw').type=mask?'password':'text';
+ $('show').textContent=mask?'显示':'隐藏';
+ $('show').setAttribute('aria-pressed',String(!mask))
+}
+$('show').onclick=showToggle;
+function clearFields(){
+ $('pw').value='';
+ if($('pw').type==='text')showToggle();
+ if($('check'))$('check').value=''
+}
+
+const expected='9a684094d01016dd5b1a61d1cbe8add86d93ddfac2401837aa41f1000707d12e';
+const door='PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj48aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgYmFzZS11cmkgJ25vbmUnOyBvYmplY3Qtc3JjICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBzY3JpcHQtc3JjICdzaGEyNTYteFB3cmxxQU9OZTd4NzdHOWhjeHAxWDBvNUhaNW51cWc4Y2g2eG5ka2Q4OD0nICdzaGEyNTYtYVpVRTBUNmpCY3Bjam4rdXNKZGEvRGVkVENJcmd1V05hZmhJVWVtSXZTMD0nOyBzdHlsZS1zcmMgJ3Vuc2FmZS1pbmxpbmUnOyBpbWctc3JjIGRhdGE6OyBmcmFtZS1zcmMgJ3NlbGYnIGFib3V0OjsgY29ubmVjdC1zcmMgaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tIHdzczovL3dzLmZpbm5odWIuaW8iPjxtZXRhIG5hbWU9InJlZmVycmVyIiBjb250ZW50PSJuby1yZWZlcnJlciI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLCB2aWV3cG9ydC1maXQ9Y292ZXIiPjxtZXRhIG5hbWU9InBhbC1zZWFsZWQiIGNvbnRlbnQ9IjEiPjxtZXRhIG5hbWU9InJvYm90cyIgY29udGVudD0ibm9pbmRleCxub2ZvbGxvdyxub2FyY2hpdmUiPjx0aXRsZT5QQSBMYWIgwrcg56eB5Lq657uD5Lmg5Y+wPC90aXRsZT48c3R5bGU+OnJvb3R7Y29sb3Itc2NoZW1lOmRhcms7LS1taW50OiM2N2UzYzE7LS1kaW06I2FhYzBkNDstLWJvcmRlcjojMzA0MzU5Oy0tc3VyZmFjZTojMTIxZTJlOy0taW5rOiNlZWY2ZmY7LS1kYXJrOiMwYjE0MjJ9Cip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7Zm9udDoxNXB4LzEuNjUgLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsIlNlZ29lIFVJIiwiUGluZ0ZhbmcgU0MiLHNhbnMtc2VyaWY7Y29sb3I6dmFyKC0taW5rKTtiYWNrZ3JvdW5kOiMwOTEyMWZ9Cm1haW57cG9zaXRpb246cmVsYXRpdmU7aXNvbGF0aW9uOmlzb2xhdGU7cGFkZGluZzozMHB4IDE4cHg7bWluLWhlaWdodDoxMDB2aDttaW4taGVpZ2h0OjEwMGR2aDtkaXNwbGF5OmdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO2JhY2tncm91bmQ6cmFkaWFsLWdyYWRpZW50KGVsbGlwc2UgYXQgNTAlIDklLCMxMzMxMzI1NSx0cmFuc3BhcmVudCA2OCUpfQptYWluOmJlZm9yZXtjb250ZW50OiIiO3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7ei1pbmRleDotMTtiYWNrZ3JvdW5kLWltYWdlOmxpbmVhci1ncmFkaWVudCg5MGRlZywjNDA1MzY5MWQgMXB4LHRyYW5zcGFyZW50IDFweCksbGluZWFyLWdyYWRpZW50KCM0MDUzNjkxZCAxcHgsdHJhbnNwYXJlbnQgMXB4KTtiYWNrZ3JvdW5kLXNpemU6NDhweCA0OHB4O21hc2staW1hZ2U6bGluZWFyLWdyYWRpZW50KCMwMDAsdHJhbnNwYXJlbnQpfQouY2FyZHt3aWR0aDptaW4oMTAwJSw0NDZweCk7YmFja2dyb3VuZDp2YXIoLS1zdXJmYWNlKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWJvcmRlcik7Ym9yZGVyLXJhZGl1czoyMnB4O3BhZGRpbmc6Y2xhbXAoMjFweCw0dncsMzRweCk7Ym94LXNoYWRvdzowIDI0cHggNzJweCAjMDAwM30KaGVhZGVyLCAuYnJhbmQsIC5saW5lLC5wcm9tcHR7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTBweH1oZWFkZXIsLmxpbmV7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW59LmJyYW5ke2ZvbnQtc2l6ZToyMXB4O2ZvbnQtd2VpZ2h0OjcwMDtsZXR0ZXItc3BhY2luZzotLjVweH0uYnJhbmQgc3Zne3dpZHRoOjM0cHg7aGVpZ2h0OjM0cHh9Ci5iYWRnZXtkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6NnB4O2NvbG9yOnZhcigtLW1pbnQpO2ZvbnQtc2l6ZToxM3B4O2JhY2tncm91bmQ6IzE1MzczODtwYWRkaW5nOjRweCAxMHB4O2JvcmRlci1yYWRpdXM6OTlweH0uYmFkZ2Ugc3Zne3dpZHRoOjE2cHg7aGVpZ2h0OjE2cHh9Cmgxe21hcmdpbjoyNXB4IDAgNnB4O2ZvbnQtc2l6ZToyNXB4O2xpbmUtaGVpZ2h0OjEuMzU7bGV0dGVyLXNwYWNpbmc6LjNweH1we2NvbG9yOnZhcigtLWRpbSk7bWFyZ2luOjZweCAwIDE0cHh9c21hbGwsZm9vdGVye2Rpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjEzcHg7Y29sb3I6dmFyKC0tZGltKX1mb290ZXJ7bWFyZ2luLXRvcDoyMnB4O3BhZGRpbmctdG9wOjE2cHg7Ym9yZGVyLXRvcDoxcHggc29saWQgIzI3Mzg0ZX0KYnV0dG9uLGlucHV0LC5idG57Zm9udDppbmhlcml0O2JvcmRlcjoxcHggc29saWQgdmFyKC0tYm9yZGVyKTtib3JkZXItcmFkaXVzOjExcHg7Y29sb3I6aW5oZXJpdH0KYnV0dG9uLC5idG57bWluLWhlaWdodDo0NnB4O3BhZGRpbmc6MTBweCAxNHB4O2N1cnNvcjpwb2ludGVyO3RleHQtZGVjb3JhdGlvbjpub25lO3RvdWNoLWFjdGlvbjptYW5pcHVsYXRpb247YmFja2dyb3VuZDojMWEyYTNkfWF7Y29sb3I6IzkyYzdmZjt0ZXh0LXVuZGVybGluZS1vZmZzZXQ6M3B4fQpsYWJlbHtkaXNwbGF5OmJsb2NrO2ZvbnQtd2VpZ2h0OjU1MDttYXJnaW46MTVweCAwIDZweH1pbnB1dHt3aWR0aDoxMDAlO2JhY2tncm91bmQ6IzBiMTUyNDtkaXNwbGF5OmJsb2NrO3BhZGRpbmc6MTNweDtmb250LXNpemU6MTdweDttaW4td2lkdGg6MDtsaW5lLWhlaWdodDoxLjR9CmlucHV0OmZvY3VzLGJ1dHRvbjpmb2N1cy12aXNpYmxlLGE6Zm9jdXMtdmlzaWJsZXtvdXRsaW5lOjJweCBzb2xpZCB2YXIoLS1taW50KTtvdXRsaW5lLW9mZnNldDoycHh9LnByb21wdHtwb3NpdGlvbjpyZWxhdGl2ZTtnYXA6MH0ucHJvbXB0IGlucHV0e3BhZGRpbmctcmlnaHQ6NjVweH0uc2hvd3twb3NpdGlvbjphYnNvbHV0ZTtyaWdodDo1cHg7dG9wOjJweDtiYWNrZ3JvdW5kOm5vbmU7Ym9yZGVyOm5vbmU7Zm9udC1zaXplOjE0cHg7Y29sb3I6I2E4Y2VlZn0KYnV0dG9uOmFjdGl2ZSwuYnRuOmFjdGl2ZXt0cmFuc2Zvcm06dHJhbnNsYXRlWSgxcHgpfWJ1dHRvbjpkaXNhYmxlZCxpbnB1dDpkaXNhYmxlZHtvcGFjaXR5Oi41ODtjdXJzb3I6ZGVmYXVsdH0ucHJpbWFyeXtkaXNwbGF5OmJsb2NrO3dpZHRoOjEwMCU7YmFja2dyb3VuZDp2YXIoLS1taW50KTtjb2xvcjojMDYyYjI5O2ZvbnQtd2VpZ2h0OjcwMDtib3JkZXItY29sb3I6dHJhbnNwYXJlbnQ7bWFyZ2luLXRvcDoxN3B4O3RleHQtYWxpZ246Y2VudGVyO21pbi1oZWlnaHQ6NTBweDtmb250LXNpemU6MTZweH0KI3N0YXR1c3tjb2xvcjojODhlY2QzO2ZvbnQtc2l6ZToxNHB4O21pbi1oZWlnaHQ6MS41NWVtO21hcmdpbjoxMHB4IDAgMH0jc3RhdHVzLmVycm9yLC53YXJuaW5ne2NvbG9yOiNmZmJmOTl9CltoaWRkZW5de2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9aWZyYW1le3Bvc2l0aW9uOmZpeGVkO3otaW5kZXg6MTtpbnNldDowO2JvcmRlcjowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7YmFja2dyb3VuZDp2YXIoLS1kYXJrKX1ib2R5LmNvdmVyIGlmcmFtZXt2aXNpYmlsaXR5OmhpZGRlbn0KQG1lZGlhKG1heC13aWR0aDo0NDBweCl7bWFpbntwYWRkaW5nOjE0cHh9LmNhcmR7cGFkZGluZzoyMHB4fS5icmFuZHtmb250LXNpemU6MTlweH1oMXtmb250LXNpemU6MjNweH19Cjwvc3R5bGU+PC9oZWFkPjxib2R5PjxtYWluIGlkPSJlbnRyeSI+CjxzZWN0aW9uIGNsYXNzPSJjYXJkIj4KPGhlYWRlcj48ZGl2IGNsYXNzPSJicmFuZCI+PHN2ZyB2aWV3Qm94PSIwIDAgMzYgMzYiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0iIzYxZTZjMCIvPjxwYXRoIGQ9Ik0xMCAxNHYxNG04LTIxdjE5bTgtMTh2MTMiIHN0cm9rZT0iIzBiMjkzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwIDE3djhtOC0xNHYxMG04LTEwdjYiIHN0cm9rZT0iIzBiMjkzMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9zdmc+UEEgTGFiPC9kaXY+PHNwYW4gY2xhc3M9ImJhZGdlIj48c3ZnIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS44IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3QgeD0iNSIgeT0iMTAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMSIgcng9IjMiLz48cGF0aCBkPSJNOCAxMFY3YTQgNCAwIDEgMSA4IDB2M00xMiAxNHYzIi8+PC9zdmc+5bey6ZSB5a6aPC9zcGFuPjwvaGVhZGVyPgoKPGgxPuino+mUgeS9oOeahOe7g+S5oOWPsDwvaDE+CjxwPui+k+WFpeS4k+eUqOWvhuegge+8jOe7p+e7reS7t+agvOihjOS4uue7g+S5oOOAgjwvcD4KPGxhYmVsIGZvcj0icHciPuiuv+mXruWvhueggTwvbGFiZWw+CjxkaXYgY2xhc3M9InByb21wdCI+PGlucHV0IGlkPSJwdyIgdHlwZT0icGFzc3dvcmQiIG1heGxlbmd0aD0iMjU2IiBhdXRvY29ycmVjdD0ib2ZmIiBhdXRvY2FwaXRhbGl6ZT0ib2ZmIiBzcGVsbGNoZWNrPSJmYWxzZSIgZW50ZXJrZXloaW50PSJnbyIgYXV0b2NvbXBsZXRlPSJvZmYiPjxidXR0b24gaWQ9InNob3ciIGNsYXNzPSJzaG93IiBhcmlhLXByZXNzZWQ9ImZhbHNlIiBhcmlhLWxhYmVsPSLmmL7npLrmiJbpmpDol4/lr4bnoIEiPuaYvuekujwvYnV0dG9uPjwvZGl2Pgo8YnV0dG9uIGNsYXNzPSJwcmltYXJ5IiBpZD0ib3BlbiI+6Kej6ZSB57uD5Lmg5Y+wPC9idXR0b24+CjxkaXYgaWQ9InN0YXR1cyIgcm9sZT0ic3RhdHVzIiBhcmlhLWxpdmU9InBvbGl0ZSI+PC9kaXY+Cjxmb290ZXI+5a+G56CB5Zyo5pys5py66aqM6K+B44CC5Yi35paw44CB54K544CM6ZSB5a6a44CN5oiW5YiH5Yiw5ZCO5Y+w5ruhIDEg5YiG6ZKf5ZCO77yM6ZyA6KaB6YeN5paw6Kej6ZSB44CCPC9mb290ZXI+Cjwvc2VjdGlvbj4KPC9tYWluPgo8c2NyaXB0IGlkPSJzZWFsZWQiIHR5cGU9ImFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbSI+QEBDSVBIRVJURVhUQEA8L3NjcmlwdD4KPHNjcmlwdD4ndXNlIHN0cmljdCc7CigoKT0+ewpjb25zdCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmNvbnN0IGVuYz1uZXcgVGV4dEVuY29kZXIoKSxkZWM9bmV3IFRleHREZWNvZGVyKCd1dGYtOCcse2ZhdGFsOnRydWV9KTsKY29uc3QgcHVycG9zZT1lbmMuZW5jb2RlKCdQQSBMYWIgfCBQcml2YXRlIGVkaXRpb24gfCAxJyk7CmNvbnN0IGZyb202ND1zPT5VaW50OEFycmF5LmZyb20oYXRvYihzKSxjPT5jLmNoYXJDb2RlQXQoMCkpOwpjb25zdCB1c2FibGU9KCk9PndpbmRvdy5pc1NlY3VyZUNvbnRleHQmJiEhd2luZG93LmNyeXB0bz8uc3VidGxlOwpmdW5jdGlvbiBub3RpZnkodGV4dCx3YXJuaW5nPWZhbHNlKXskKCdzdGF0dXMnKS50ZXh0Q29udGVudD10ZXh0OyQoJ3N0YXR1cycpLmNsYXNzTGlzdC50b2dnbGUoJ2Vycm9yJyx3YXJuaW5nKX0KYXN5bmMgZnVuY3Rpb24gbWFrZUtleShwd2Qsc2FsdCl7CiBjb25zdCBzZWNyZXQ9ZW5jLmVuY29kZShwd2QpOwogdHJ5ewogIGNvbnN0IG1hdGVyaWFsPWF3YWl0IGNyeXB0by5zdWJ0bGUuaW1wb3J0S2V5KCdyYXcnLHNlY3JldCx7bmFtZTonUEJLREYyJ30sZmFsc2UsWydkZXJpdmVLZXknXSk7CiAgcmV0dXJuIGF3YWl0IGNyeXB0by5zdWJ0bGUuZGVyaXZlS2V5KHtuYW1lOidQQktERjInLGl0ZXJhdGlvbnM6NjAwMDAwLHNhbHQsaGFzaDonU0hBLTI1Nid9LG1hdGVyaWFsLHtuYW1lOidBRVMtR0NNJyxsZW5ndGg6MjU2fSxmYWxzZSxbJ2VuY3J5cHQnLCdkZWNyeXB0J10pCiB9ZmluYWxseXtzZWNyZXQuZmlsbCgwKX0KfQpjb25zdCBwYXJhbXM9aXY9Pih7bmFtZTonQUVTLUdDTScsaXYsYWRkaXRpb25hbERhdGE6cHVycG9zZSx0YWdMZW5ndGg6MTI4fSk7CmFzeW5jIGZ1bmN0aW9uIGRlY3J5cHRQYXlsb2FkKHBhY2sscHdkKXsKIGNvbnN0IGJ5dGVzPWZyb202NChwYWNrKTsKIGlmKGJ5dGVzLmxlbmd0aDw0NSl0aHJvdyBFcnJvcignSW52YWxpZCBmaWxlJyk7CiBjb25zdCBrZXk9YXdhaXQgbWFrZUtleShwd2QsYnl0ZXMuc2xpY2UoMCwxNikpOwogcmV0dXJuIG5ldyBVaW50OEFycmF5KGF3YWl0IGNyeXB0by5zdWJ0bGUuZGVjcnlwdChwYXJhbXMoYnl0ZXMuc2xpY2UoMTYsMjgpKSxrZXksYnl0ZXMuc2xpY2UoMjgpKSkKfQpmdW5jdGlvbiBzaG93VG9nZ2xlKCl7CiBjb25zdCBtYXNrPSQoJ3B3JykudHlwZT09PSd0ZXh0JzsKICQoJ3B3JykudHlwZT1tYXNrPydwYXNzd29yZCc6J3RleHQnOwogJCgnc2hvdycpLnRleHRDb250ZW50PW1hc2s/J+aYvuekuic6J+makOiXjyc7CiAkKCdzaG93Jykuc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLFN0cmluZyghbWFzaykpCn0KJCgnc2hvdycpLm9uY2xpY2s9c2hvd1RvZ2dsZTsKZnVuY3Rpb24gY2xlYXJGaWVsZHMoKXsKICQoJ3B3JykudmFsdWU9Jyc7CiBpZigkKCdwdycpLnR5cGU9PT0ndGV4dCcpc2hvd1RvZ2dsZSgpOwogaWYoJCgnY2hlY2snKSkkKCdjaGVjaycpLnZhbHVlPScnCn0KCmxldCBmcmFtZT1udWxsLGF3YXk9MCx0aW1lcj0wLGF0dGVtcHQ9MDsKY29uc3QgdGltZW91dD02MDAwMDsKY29uc3Qgc3VibWl0PSQoJ29wZW4nKSwgZW50cnk9JCgnZW50cnknKTsKZnVuY3Rpb24gcmVhZHkoKXtzdWJtaXQuZGlzYWJsZWQ9ZmFsc2U7c3VibWl0LnRleHRDb250ZW50PSfop6PplIHnu4PkuaDlj7AnOyQoJ3B3JykuZGlzYWJsZWQ9ZmFsc2V9CmZ1bmN0aW9uIGxvY2sobWVzc2FnZSl7CiBhdHRlbXB0Kys7Y2xlYXJUaW1lb3V0KHRpbWVyKTthd2F5PTA7Y2xlYXJGaWVsZHMoKTsKIGlmKGZyYW1lKXsKICBjb25zdCBvbGQ9ZnJhbWU7ZnJhbWU9bnVsbDsKICB0cnl7b2xkLmNvbnRlbnRXaW5kb3cuc2ltU3RvcFBsYXkoKTtvbGQuY29udGVudFdpbmRvdy5zaW1TYXZlKCk7b2xkLmNvbnRlbnRXaW5kb3cuY2xvc2VTb2NrZXQoKX1jYXRjaHt9CiAgb2xkLnJlbW92ZSgpCiB9CiBlbnRyeS5oaWRkZW49ZmFsc2U7cmVhZHkoKTtkb2N1bWVudC5ib2R5LmNsYXNzTGlzdC5yZW1vdmUoJ2NvdmVyJyk7bm90aWZ5KG1lc3NhZ2UpCn0KZnVuY3Rpb24gaGlkZVZpZXcoKXsKIGRvY3VtZW50LmJvZHkuY2xhc3NMaXN0LmFkZCgnY292ZXInKTsKIGlmKCFmcmFtZSl7bG9jaygnJyk7cmV0dXJufQogaWYoIWF3YXkpYXdheT1EYXRlLm5vdygpOwogY2xlYXJUaW1lb3V0KHRpbWVyKTt0aW1lcj1zZXRUaW1lb3V0KCgpPT5sb2NrKCfnprvlvIDpobXpnaLotoXov4cgMSDliIbpkp/vvIzlt7LplIHlrprjgIInKSx0aW1lb3V0KQp9CmZ1bmN0aW9uIGNoZWNrVmlldygpewogaWYoYXdheSYmRGF0ZS5ub3coKS1hd2F5Pj10aW1lb3V0KWxvY2soJ+emu+W8gOmhtemdoui2hei/hyAxIOWIhumSn++8jOW3sumUgeWumuOAgicpOwogZWxzZXtjbGVhclRpbWVvdXQodGltZXIpO2F3YXk9MDtkb2N1bWVudC5ib2R5LmNsYXNzTGlzdC5yZW1vdmUoJ2NvdmVyJyl9Cn0KZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigndmlzaWJpbGl0eWNoYW5nZScsKCk9PntpZihkb2N1bWVudC5oaWRkZW4paGlkZVZpZXcoKTtlbHNlIGNoZWNrVmlldygpfSk7CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdwYWdlaGlkZScsKCk9PmxvY2soJ+mhtemdouW3sumUgeWumuOAgicpKTsKd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ3BhZ2VzaG93JyxlPT57aWYoZS5wZXJzaXN0ZWQpbG9jaygn6aG16Z2i5bey6ZSB5a6a44CCJyl9KTsKd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLGU9PntpZihlLmtleT09PSdFbnRlcicmJmUudGFyZ2V0PT09JCgncHcnKSl7ZS5wcmV2ZW50RGVmYXVsdCgpO3N1Ym1pdC5jbGljaygpfX0pOwpzdWJtaXQub25jbGljaz1hc3luYygpPT57CiBpZihmcmFtZXx8c3VibWl0LmRpc2FibGVkKXJldHVybjsKIGlmKCF1c2FibGUoKSlyZXR1cm4gbm90aWZ5KCfor7fnlKjmlK/mjIEgV2ViIENyeXB0byDnmoTmtY/op4jlmajpgJrov4cgSFRUUFMg6K6/6Zeu44CCJyx0cnVlKTsKIGlmKCEkKCdwdycpLnZhbHVlKXJldHVybiBub3RpZnkoJ+ivt+i+k+WFpeS9oOeahOS4k+eUqOWvhueggeOAgicsdHJ1ZSk7CiBjb25zdCBpZD0rK2F0dGVtcHQ7CiBzdWJtaXQuZGlzYWJsZWQ9dHJ1ZTtzdWJtaXQudGV4dENvbnRlbnQ9J+ato+WcqOino+mUgeKApic7JCgncHcnKS5kaXNhYmxlZD10cnVlO25vdGlmeSgnJyk7CiBsZXQgYnl0ZXM7CiB0cnl7CiAgY29uc3QgdGFzaz1kZWNyeXB0UGF5bG9hZCgkKCdzZWFsZWQnKS50ZXh0Q29udGVudC50cmltKCksJCgncHcnKS52YWx1ZSk7CiAgY2xlYXJGaWVsZHMoKTtieXRlcz1hd2FpdCB0YXNrOwogIGlmKGlkIT09YXR0ZW1wdHx8ZG9jdW1lbnQuaGlkZGVuKXJldHVybjsKICBjb25zdCB2aWV3PWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2lmcmFtZScpOwogIHZpZXcudGl0bGU9J1BBIExhYiDnp4Hkurrnu4PkuaDlj7AnOwogIHZpZXcuYWRkRXZlbnRMaXN0ZW5lcignbG9hZCcsKCk9PnsKICAgaWYodmlldyE9PWZyYW1lfHxpZCE9PWF0dGVtcHQpcmV0dXJuOwogICBjb25zdCBidXR0b249dmlldy5jb250ZW50RG9jdW1lbnQ/LmdldEVsZW1lbnRCeUlkKCdwYWxMb2NrJyk7CiAgIGlmKCFidXR0b258fHR5cGVvZiB2aWV3LmNvbnRlbnRXaW5kb3cuc2ltU2F2ZSE9PSdmdW5jdGlvbicpewogICAgbG9jaygn5Yqg6L295aSx6LSl77yM6K+35qOA5p+l5rWP6KeI5Zmo54mI5pys44CCJyk7cmV0dXJuCiAgIH0KICAgYnV0dG9uLm9uY2xpY2s9KCk9PmxvY2soJ+W3sumUgeWumuOAgumHjeaWsOi+k+WFpeWvhueggeWNs+WPr+e7p+e7reOAgicpOwogIH0pOwogIHZpZXcuc3JjZG9jPWRlYy5kZWNvZGUoYnl0ZXMpO2ZyYW1lPXZpZXc7ZW50cnkuaGlkZGVuPXRydWU7ZG9jdW1lbnQuYm9keS5hcHBlbmQodmlldykKIH1jYXRjaHsKICBpZihpZD09PWF0dGVtcHQpe25vdGlmeSgn5a+G56CB5LiN5q2j56Gu77yM5oiW5Yqg5a+G5paH5Lu25bey5pS55Y+Y44CCJyx0cnVlKTtyZWFkeSgpOyQoJ3B3JykuZm9jdXMoKX0KIH1maW5hbGx5e2J5dGVzPy5maWxsKDApO2lmKGlkPT09YXR0ZW1wdCYmIWZyYW1lKXJlYWR5KCl9Cn07CmlmKHRvcCE9PXNlbGYpe2VudHJ5LmhpZGRlbj10cnVlO2RvY3VtZW50LmJvZHkudGV4dENvbnRlbnQ9J+ivt+WcqOa1j+iniOWZqOS4reebtOaOpeaJk+W8gOatpOe9keWdgOOAgid9CmVsc2UgaWYoIXVzYWJsZSgpKXtub3RpZnkoJ+W9k+WJjeeOr+Wig+S4jeaUr+aMgeWuieWFqOino+Wvhu+8jOivt+mAmui/hyBIVFRQUyDlnKjmtY/op4jlmajkuK3miZPlvIDjgIInLHRydWUpO3N1Ym1pdC5kaXNhYmxlZD10cnVlfQp9KSgpOwo8L3NjcmlwdD48L2JvZHk+PC9odG1sPg==';
+const control='<button id="palLock" aria-label="锁定练习台" title="锁定练习台"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg><span>锁定</span></button>';
+const extra='#palLock{color:#77ead0;display:inline-flex;align-items:center;gap:4px;min-width:44px;min-height:44px;justify-content:center}#palLock svg{display:inline-block}@media(max-width:1100px){#palLock span{display:none}}@media(max-width:760px){header .brand small{display:none}header{flex-wrap:wrap;height:auto}}';
+let source='',counter=0,busy=false,link='';
+const say=(title,info,success=false)=>{
+ $('source').textContent=title;$('sourceNote').textContent=info;
+ $('source').classList.toggle('ok',success);
+ $('choose').hidden=success;$('inputs').hidden=!success
+};
+const to64=u=>{
+ let b='';for(let i=0;i<u.length;i+=16384)b+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(b)
+};
+const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+async function loadOriginal(file){
+ if(busy)return;
+ const id=++counter;source='';clearFields();notify('');
+ say('正在校验原版…','只接受指定版本的原文件。');
+ try{
+  let body;
+  if(file){
+   if(file.size>500000)throw Error();
+   body=await file.text()
+  }else{
+   const res=await fetch('./index.html',{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+   if(!res.ok||Number(res.headers.get('content-length'))>500000)throw Error();
+   body=await res.text()
+  }
+  if(id!==counter)return;
+  body=body.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trimEnd();
+  // The local preview server appends a live-reload script. Only the pinned bytes may be packaged.
+  if(!file&&['localhost','127.0.0.1'].includes(location.hostname)){
+   const close='<'+'/script>',end=body.indexOf(close);
+   if(end>=0)body=body.slice(0,end+close.length)+'\n</body></html>'
+  }
+  if(body.length>500000||await digest(enc.encode(body))!==expected){
+   if(id===counter){
+    if(body.includes('name="pal-sealed"'))say('当前首页已经是加密文件。','需要重新设置时，请手动选择原始 V6.0 文件。');
+    else say('没有通过 V6.0 校验','请选择之前下载的未加密 V6.0 网页。其他文件不会被执行。')
+   }return
+  }
+  if(id!==counter)return;
+  source=body.replace('<div class="actions">','<div class="actions">'+control).replace('</style>',extra+'</style>');
+  say('✓  已核对 PA Lab V6.0','原版校验通过。网页内容会用 AES-256-GCM 加密。',true)
+ }catch{if(id===counter)say('请选择原版网页','选择之前保存的未加密 V6.0 文件。只在本机读取。')}
+}
+function discard(){
+ if(link)URL.revokeObjectURL(link);link='';$('download').removeAttribute('href');$('result').hidden=true
+}
+async function build(){
+ if(!source||busy)return;
+ let pass=$('pw').value;
+ if(Array.from(pass).length<16||new Set(pass).size<6||pass!==pass.trim()||/^(?:1234567890|abcdefghijklmnop|password|qwertyuiop)/i.test(pass)){
+  return notify('至少 16 个字符，避免简单规律和首尾空格。推荐使用随机密码。',true)
+ }
+ if(pass!==$('check').value)return notify('两次密码不一致，请重新确认。',true);
+ const id=counter;busy=true;$('build').disabled=true;$('inputs').hidden=true;
+ clearFields();discard();notify('正在本机加密并验证能否解锁…');
+ try{
+  const raw=enc.encode(source);
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await makeKey(pass,salt);
+  const cipher=new Uint8Array(await crypto.subtle.encrypt(params(iv),key,raw));
+  const packed=new Uint8Array(cipher.length+28);
+  packed.set(salt);packed.set(iv,16);packed.set(cipher,28);
+  const output=dec.decode(from64(door)).replace('@@CIPHERTEXT@@',to64(packed));
+  const payload=output.split('type="application/octet-stream">')[1].split('<')[0];
+  const test=await decryptPayload(payload,pass);
+  pass='';
+  if(test.length!==raw.length||!test.every((b,i)=>raw[i]===b))throw Error();
+  test.fill(0);raw.fill(0);
+  if(id!==counter)return;
+  link=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));
+  $('download').href=link;$('result').hidden=false;notify('加密和解锁校验通过。现在下载并覆盖网站首页。')
+ }catch{
+  if(id===counter){$('inputs').hidden=false;notify('生成失败。请确认浏览器支持 Web Crypto，然后重试。',true)}
+ }finally{pass='';busy=false;$('build').disabled=false}
+}
+$('build').onclick=build;
+$('again').onclick=()=>{clearFields();discard();$('inputs').hidden=false;notify('')};
+$('pw').onkeydown=e=>{if(e.key==='Enter'){$('check').focus();e.preventDefault()}};
+$('check').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();build()}};
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)loadOriginal(f)};
+window.addEventListener('pagehide',()=>{counter++;clearFields();discard();$('inputs').hidden=!source;notify('')});
+if(top!==self){document.body.textContent='请在浏览器中直接打开此工具。';return}
+if(!usable()){$('choose').hidden=true;$('source').textContent='当前环境不支持加密';$('sourceNote').textContent='请在原站使用 HTTPS 打开，或在电脑浏览器中打开此文件。';return}
+if(location.origin==='https://467813101.github.io'&&location.pathname==='/price-action-lab/lock.html'||['127.0.0.1','localhost'].includes(location.hostname))loadOriginal();
+else if(location.protocol==='file:')say('选择未加密的 PA Lab V6.0 网页','文件只在本机读取，不会上传。');
+else{$('choose').hidden=true;$('source').textContent='请检查网址';$('sourceNote').textContent='仅在原站的 /price-action-lab/lock.html 或本机离线使用。'}
+})();
+</script></body></html>
